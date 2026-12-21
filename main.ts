@@ -30,7 +30,7 @@ import { join } from "node:path";
 // across lines so the many-short-lines case allocates nothing per line.
 function longestPalindrome(data: Buffer, start: number, end: number, radii: Int32Array): number {
   const n = end - start;
-  if (n === 0) return 0;
+  if (n <= 1) return n;
   let best = 1;
 
   // Odd lengths: centre on a character.
@@ -52,6 +52,9 @@ function longestPalindrome(data: Buffer, start: number, end: number, radii: Int3
       left = i - k + 1;
       right = i + k - 1;
     }
+    // The whole line is already known to be a palindrome; no centre in
+    // either pass can beat length n, so stop scanning.
+    if (best === n) return best;
   }
 
   // Even lengths: centre in the gap before character i.
